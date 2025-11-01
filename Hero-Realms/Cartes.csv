@@ -1,0 +1,113 @@
+ID;Qty;Name;CapacitePrimaire;CapaciteAllie;Type;Faction/color;Cout;Defense;Role;Garde;
+1;1;Arkus, Imperial Dragon;"Expend*Degats:5*Draw a card.
+";"
+Imperial*Gain:6 Sante";Champion - Dragon;Imperial;8;6;Market Deck;Guard;
+2;1;Close Ranks;Degats:5*+2 degats for each champion you have in play.;"
+Imperial*Gain:6 Sante";Action;Imperial;3;;Market Deck;;
+3;1;Command;Or:2*Degats:3* Gain:4 Sante *Draw a card.;;Action;Imperial;5;;Market Deck;;
+4;1;Darian, War Mage;Expend*Degats:3|Sante : 4;;Champion - Human Mage;Imperial;4;5;Market Deck;;
+5;1;Domination;"Degats:6*Gain:6 Sante*Draw a card.
+";"
+Imperial*Prepare a champion.";Action;Imperial;7;;Market Deck;;
+6;1;Cristov, the Just;Expend* Degats:2*Gain:3 Sante;Imperial*Draw a card.;Champion - Human Paladin;Imperial;5;5;Market Deck;Guard;
+7;1;Kraka, High Priest;"Expend*Gain:2 Sante*Draw a card.
+";"
+Imperial*+2 Sante for each champion you have in play.";Champion - Human Priest;Imperial;6;6;Market Deck;;
+8;2;Man-at-Arms;Expend* Degats:2*+1 Degat for each other guard you have in play.;;Champion - Human Warrior;Imperial;3;4;Market Deck;Guard;
+9;1;Master Weyan;Expend*Degats:3 *+1 Degat for each other champion you have in play.;;Champion - Human Monk;Imperial;4;4;Market Deck;Guard;
+10;1;Rally the Troops;Degats:5*Gain:5 Sante;"
+Imperial*Prepare a champion.";Action;Imperial;4;;Market Deck;;
+11;3;Recruit;"Or:2 *Gain:3 Sante*+1 Sante for each champion you have in play.
+";"
+Imperial Ally*Or:1";Action;Imperial;2;;Market Deck;;
+12;2;Tithe Priest;Expend*Or:1|+1 Sante for each champion you have in play.;;Champion - Human Priest;Imperial;2;3;Market Deck;;
+13;3;Taxation;"Or:2
+";"
+Imperial*Gain:6 Sante";Action;Imperial;1;;Market Deck;;
+14;1;Word of Power;"Draw two cards.
+";Imperial*Gain:5 Sante*Sacrifice*Degats:5;Action - Spell;Imperial;6;;Market Deck;;
+15;1;Borg, Ogre Mercenary;Expend*Degats:4;;Champion - Ogre Warrior;Guild;6;6;Market Deck;Guard;
+16;3;Bribe;"Or:2
+";"
+Guild*Put the next action you acquire this turn on top of your deck.";Action;Guild;3;;Market Deck;;
+17;1;Death Threat;"Degats:1*Draw a card.
+";"
+Guild*Stun target champion.";Action - Assassin;Guild;3;;Market Deck;;
+18;1;Deception;"Or:2*Draw a card.
+";"
+Guild*Put the next card you acquire this turn into your hand.";Action;Guild;5;;Market Deck;;
+19;1;Fire Bomb;"Degats:8*Stun target champion*Draw a card.
+";Sacrifice*Degats:5;Action;Guild;8;;Market Deck;;
+20;1;Hit Job;"Degats:7
+";Guild*Stun target champion.;Action - Assassin;Guild;4;;Market Deck;;
+21;2;Intimidation;"Degats:5
+";"
+Guild*Or:2";Action - Rogue;Guild;2;;Market Deck;;
+22;1;Myros, Guild Mage;"Expend*Or:3 
+";Guild*Degats:4;Champion - Human Mage;Guild;5;3;Market Deck;Guard;
+23;1;Parov, the Enforcer;"Expend: Degats:3
+";Guild*Draw a card.;Champion - Human Rogue;Guild;5;5;Market Deck;Guard;
+24;3;Profit;"Or:2
+";Guild*Degats:4;Action;Guild;1;;Market Deck;;
+25;1;Rake, Master Assassin;Expend*Degats:4*You may stun target champion.;;Champion - Human Assassin;Guild;7;7;Market Deck;;
+26;1;Rasmus, the Smuggler;Expend*Or:2;Guild*Put the next card you acquire this turn on top of your deck.;Champion - Human Rogue;Guild;4;5;Market Deck;;
+27;1;Smash and Grab;Degats:6*You may put a card from your discard pile on top of your deck.;;Action - Rogue;Guild;6;;Market Deck;;
+28;2;Street Thug;Expend*Or:1|Degats:2;;Champion - Human Rogue;Guild;3;4;Market Deck;;
+29;2;Cult Priest;"Expend*Or:1|Degats:1
+";"
+Necros*Degats:4";Champion ? Human;Necros;3;4;Market Deck;;
+30;1;Dark Energy;Degats:7;"
+Necros*Draw a card.";Action ? Spell;Necros;4;;Market Deck;;
+31;1;Dark Reward;"Or:3*You may sacrifice a card in your hand or discard pile.
+";"
+Necros*Degats:6";Action;Necros;5;;Market Deck;;
+32;2;Death Cultist;Expend*Degats:2;;Champion ? Human;Necros;2;3;Market Deck;Guard;
+33;3;Death Touch;"Degats:2*You may sacrifice a card in your hand or discard pile.
+";"
+Necros*Degats:2";Action ? Curse;Necros;1;;Market Deck;;
+34;1;Rayla, Endweaver;"Expend*Degats:3
+";"
+Necros*Draw a card.";Champion ? Human Mage;Necros;4;4;Market Deck;;
+35;3;Influence;"Or:3
+";"
+Sacrifice*Degats:3";Action;Necros;2;;Market Deck;;
+36;1;Krythos, Master Vampire;"Expend*Degats:3*You may sacrifice a card in your hand or discard pile.
+If you do, gain an additional*Degats:3";;Champion ? Vampire;Necros;7;6;Market Deck;;
+37;1;Life Drain;"Degats:8*You may sacrifice a card in your hand or discard pile.
+";"
+Necros*Draw a card.";Action ? Curse;Necros;6;;Market Deck;;
+38;1;Lys, the Unseen;Expend*Degats:2*You may sacrifice a card in your hand or discard pile*Degats:+2;;Champion ? Vampire;Necros;6;5;Market Deck;Guard;
+39;2;The Rot;"Degats:4*You may sacrifice a card in your hand or discard pile.
+";"
+Necros*Degats:3";Action ? Curse;Necros;3;;Market Deck;;
+40;1;Tyrannor, the Devourer;"Expend*Degats:4*You may sacrifice up to two cards in your hand and/or discard pile.
+";"
+Necros*Draw a card.";Champion ? Demon;Necros;8;6;Market Deck;Guard;
+41;1;Varrick, the Necromancer;"Expend*Take a champion from your discard pile and put it on top of your deck.
+";"
+Necros*Draw a card.";Champion ? Human Necromancer;Necros;5;3;Market Deck;;
+42;1;Broelyn, Loreweaver;Expend*Or:2;"
+Wild*Target opponent discards a card.";Champion ? Elf Mage;Wild;4;6;Market Deck;;
+43;1;Cron, the Berserker;Expend*Degats:5;"
+Wild*Draw a card.";Champion ? Human Warrior;Wild;6;6;Market Deck;;
+44;1;Dire Wolf;Expend:Degats:3;Wild*Degats:4;Champion ? Giant Wolf;Wild;5;5;Market Deck;Guard;
+45;2;Elven Curse;Degats:6*Target opponent discards a card.;Wild*Degats:3;Action ? Elf Curse;Wild;3;;Market Deck;;
+46;3;Elven Gift;Or:2*You may draw a card. If you do, discard a card.;Wild*Degats:4;Action ? Elf;Wild;2;;Market Deck;;
+47;1;Grak, Storm Giant;Expend*Degats:6*You may draw a card. If you do, discard a card.;Will*Draw a card*discard a card.;Champion ? Giant;Wild;8;7;Market Deck;Guard;
+48;1;Nature's Bounty;Or:4;"
+Wild*Target opponent discards a card*Sacrifice*Degats:4";Action;Wild;4;;Market Deck;;
+49;2;Orc Grunt;Expend*Degats:2;Wild Ally*Draw a card.;Champion ? Orc;Wild;3;3*Guard;Market Deck;Guard;
+50;1;Rampage;Degats:6*You may draw up to two cards, then discard that many cards.;Degats:6*You may draw up to two cards, then discard that many cards.;Action ? Orc;Wild;6;;Market Deck;;
+51;1;Torgen Rocksplitter;Expend*Degats:4*Target opponent discards a card.;;Champion - Troll Warrior;Wild;7;7*Guard;Market Deck;Guard;
+52;3;Spark;"Degats:3*Target opponent discards a card.
+";"
+Wild*Degats:2";Action - Spell;Wild;1;;Market Deck;;
+53;1;Wolf Form;"Degats:8*Target opponent discards a card.
+";Sacrifice*Target opponent discards a card.;Action - Wolf;Wild;5;;Market Deck;;
+54;2;Wolf Shaman;Expend*Degats:2*+1 Degat for each other {Wild} card you have in play.;;Champion - Human Priest;Wild;2;4;Market Deck;;
+55;16;Fire Gem;Or:2;"
+Sacrifice*Degats:3";Item - Currency - Gem;;2;;Fire Gems;;
+56;28;Gold;Or:1;;Item - Currency - Coin;;;;Personal Deck;;
+57;4;Shortsword;Degats:2;;Item - Melee Weapon - Sword;;;;Personal Deck;;
+58;4;Dagger;Degat:1;;Item - Melee Weapon - Dagger;;;;Personal Deck;;
+59;4;Ruby;Or:2;;Item - Currency - Gem;;;;Personal Deck;;

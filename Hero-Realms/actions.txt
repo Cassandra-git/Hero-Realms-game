@@ -1,0 +1,18 @@
+draw a card
++2 degats for each champion you have in play.
+Prepare a champion
++1 Degat for each other guard you have in play.
++1 Degat for each other champion you have in play
++1 Sante for each champion you have in play
+Draw two cards.
+Put the next action you acquire this turn on top of your deck.
+Stun target champion
+Put the next card you acquire this turn into your hand.
+You may sacrifice a card in your hand or discard pile.
+You may sacrifice up to two cards in your hand and/or discard pile.
+Take a champion from your discard pile and put it on top of your deck.
+Target opponent discards a card.
+You may draw a card. If you do, discard a card.
+Draw a card, then discard a card.
+you may draw up to two cards, then discard that many cards.
++1 Degat for each other {Wild} card you have in play.
