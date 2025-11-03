@@ -309,9 +309,10 @@ const std::shared_ptr<CarteJeu> ConsoleInputManager::recupererCarteAcheteeGodMod
         std::cout << "==================Cartes de la pioche du marché====================\n";
         game->afficherCartesJeu(game->getMarche());
 
+        
         std::cout << "==================Cartes visibles du marché====================\n";
         game->afficherCartesJeu(game->getCartesVisibles());
-
+        std::cout<< "=================================================\n";
 
         std::cout << "🧙 Quelle carte veux-tu acheter ? La pioche du deck marché t'est autorisée.\n" << std::endl;
         std::cout << "Entrez une partie du nom de la carte : ";

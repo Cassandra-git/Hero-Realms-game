@@ -201,6 +201,17 @@ void  Joueur::acheterCarteGodMode(const std::shared_ptr<CarteJeu> c)
         ajouterCarteMain(c);
         std::cout<< "Achat : " << c->getNom() << " et celle-ci va directement dans votre main"<<'\n'<< std::endl;
         reserveOr-=c->getCout();
+
+            if(c->getType()==TypeCarte::Champion && std::dynamic_pointer_cast<Champion>(c)->getDefense()==0 )
+            {
+                champions.push_back(std::dynamic_pointer_cast<Champion>(c));
+            
+            }
+            else if (c->getType()==TypeCarte::Champion && std::dynamic_pointer_cast<Champion>(c)->getDefense()>0)
+            {
+                gardes.push_back(std::dynamic_pointer_cast<Champion>(c));
+
+            }
     }
     else
     {
@@ -263,6 +274,15 @@ void Joueur::acheterCarteMarche(std::vector<std::shared_ptr<CarteJeu>>& fireGems
             auto& carteAchetee = cartesDisponibles[index]; // ✅ on utilise la copie locale
             acheterCarte(carteAchetee);
             game->remplacerCarte(carteAchetee);
+        
+            if(carteAchetee->getType()==TypeCarte::Champion && std::dynamic_pointer_cast<Champion>(carteAchetee)->getDefense()==0 )
+            {
+                champions.push_back(std::dynamic_pointer_cast<Champion>(carteAchetee));
+            }
+            else if (carteAchetee->getType()==TypeCarte::Champion && std::dynamic_pointer_cast<Champion>(carteAchetee)->getDefense()>0)
+            {
+                gardes.push_back(std::dynamic_pointer_cast<Champion>(carteAchetee));
+            }
         }
         else if (choix == 6) {
             std::cout << "Vous n'avez rien acheté\n";

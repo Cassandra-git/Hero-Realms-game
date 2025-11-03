@@ -109,7 +109,7 @@ void GameManagement::miseEnPlace(std::vector<std::shared_ptr<CarteJeu>> deckPers
 
 
         Joueurs.push_back(
-            std::make_shared<Joueur>(noms[i],50, 0,0, std::vector<std::shared_ptr<CarteJeu>>{},std::vector<std::shared_ptr<CarteJeu>>{},deckPersonnel,
+            std::make_shared<Joueur>(noms[i],50,30 ,40, std::vector<std::shared_ptr<CarteJeu>>{},std::vector<std::shared_ptr<CarteJeu>>{},deckPersonnel,
                 this,console)
 
         );
@@ -305,6 +305,8 @@ void GameManagement::GodMode()
         j->augmenterPointsVie(1);
     }
 
+    
+
     int saisie;
     std::cout<< "Saisie 1 pour acheter une carte de la pioche du deck marché"<<std::endl;
     std::cout<< "Saisie 2 pour une carte du marché visible"<<std::endl;
@@ -315,8 +317,12 @@ void GameManagement::GodMode()
     {
         case 1: 
         {
-            std::cout << "Réserve en 💰 : " << joueurActif->getReserveOr()<<'\n';
+
+            
+            
             const std::shared_ptr<CarteJeu> carteAchetee=console->recupererCarteAcheteeGodMode();
+            std::cout << "Réserve en 💰 : " << joueurActif->getReserveOr()<<'\n';
+            
             if (carteAchetee == nullptr) 
             {
                 std::cout << "Achat annulé, aucune carte trouvée.\n";
@@ -456,6 +462,12 @@ void GameManagement::phasePrincipale(Joueur& joueurActif)
                     int indice=console->recupererJoueurAttaque();
                     carte->activerCapaciteAlliee(joueurActif, *getJoueursAdverses()[indice]);
                     capacityResolver-> capaciteAllieeTextuelle(joueurActif, carte);
+
+                    if(carte->getPosition()== Position :: sacrifiee )
+                    {
+                        ajouterCarteSacrifiee(carte);
+                    
+                    }
                 }
             }
             else if(joue==0)
@@ -464,10 +476,11 @@ void GameManagement::phasePrincipale(Joueur& joueurActif)
             }
         }
 
-        //1 : jouer capacité une carte en zone de jeu
+        //1 : jouer capacité alliée d'une carte en zone de jeu
         else if (ZJouM==1 && !joueurActif.getZoneJeu().empty())
         {
             //affichage zone de jeu
+            std::cout << "=================Zone de jeu===============\n";
             afficherCartesJeu(joueurActif.getZoneJeu());
 
             //choix de jeu de capacité alliée
@@ -477,7 +490,7 @@ void GameManagement::phasePrincipale(Joueur& joueurActif)
                 continue;
             } 
             
-                std::shared_ptr <CarteJeu> carte=joueurActif.getZoneJeu()[zone];
+            std::shared_ptr <CarteJeu> carte=joueurActif.getZoneJeu()[zone];
             
             //Si il veut jouer la capacité allié de la carte en plus
             if(joue==1 && !carte->getIsCapaciteAllieeActive())
@@ -501,7 +514,12 @@ void GameManagement::phasePrincipale(Joueur& joueurActif)
                     int indice=console->recupererJoueurAttaque();
                     carte->activerCapaciteAlliee(joueurActif, *getJoueursAdverses()[indice]);
                     capacityResolver-> capaciteAllieeTextuelle(joueurActif, carte);
-                
+
+                    if(carte->getPosition()== Position :: sacrifiee )
+                    {
+                        ajouterCarteSacrifiee(carte);
+                    
+                    }
                 }
                 else
                 {
@@ -531,6 +549,12 @@ void GameManagement::phasePrincipale(Joueur& joueurActif)
                         int indice = console->recupererJoueurAttaque();
                         c->activerCapaciteAlliee(joueurActif, *getJoueursAdverses()[indice]);
                         capacityResolver->capaciteAllieeTextuelle(joueurActif, c);
+
+                        if(carte->getPosition()== Position :: sacrifiee )
+                        {
+                            ajouterCarteSacrifiee(carte);
+                    
+                        }
                     }
                 }
             }
