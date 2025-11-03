@@ -189,6 +189,7 @@ void  Joueur::acheterCarte(const std::shared_ptr<CarteJeu> c)
     else
     {
         //throw new MontantInvalide("La saisie est mauvaise, la carte est trop chère par rapport à ta possession en or");
+        std::cout<<"Pas assez d'or pour cet achat !\n";
     }
 }
 
@@ -203,8 +204,8 @@ void  Joueur::acheterCarteGodMode(const std::shared_ptr<CarteJeu> c)
     }
     else
     {
-        //throw MontantInvalide("La saisie est mauvaise, la carte est trop chère par rapport à ta possession en or");
-    }
+        std::cout<<"La saisie est mauvaise, la carte est trop chère\n";
+    }    
 }
 
 void Joueur::JouerCarte(const std::shared_ptr<CarteJeu> c)
@@ -238,6 +239,7 @@ void Joueur::acheterCarteMarche(std::vector<std::shared_ptr<CarteJeu>>& fireGems
         return;
     }
 
+    std::cout << "==================Cartes visibles du marché====================\n";
     game->afficherCartesJeu(game->getCartesVisibles());
 
 
@@ -248,8 +250,9 @@ void Joueur::acheterCarteMarche(std::vector<std::shared_ptr<CarteJeu>>& fireGems
         int choix = console->recupererCarteAchetee();
 
         if (choix == 0) {
-            if (!fireGems.empty()) {
+            if (!fireGems.empty() && reserveOr>=2) {
                 auto carteAchetee = fireGems.front();
+                std:: cout << "Achat : Gemme de feu\n";
                 game->ajouterCarteSacrifiee(carteAchetee);
             } else {
                 std::cout << "Aucune gemme disponible.\n";
@@ -257,7 +260,7 @@ void Joueur::acheterCarteMarche(std::vector<std::shared_ptr<CarteJeu>>& fireGems
         }
         else if (choix >= 1 && choix <= 5) {
             int index = choix - 1;
-            auto carteAchetee = cartesDisponibles[index]; // ✅ on utilise la copie locale
+            auto& carteAchetee = cartesDisponibles[index]; // ✅ on utilise la copie locale
             acheterCarte(carteAchetee);
             game->remplacerCarte(carteAchetee);
         }
@@ -294,7 +297,7 @@ void Joueur::augmenterPointsVie(int valeur)
 void Joueur::augmenterCombat(int valeur)
 {
     reserveCombat+=valeur;
-    std::cout<< "+💥 " << valeur << " en dégâts" <<'\n'<< std::endl;
+    std::cout<< "+  💥 " << valeur << " en dégâts" <<'\n'<< std::endl;
 }
 
 void Joueur::diminuerPointsVie(int valeur)

@@ -474,9 +474,11 @@ void GameManagement::phasePrincipale(Joueur& joueurActif)
             auto [joue, zone] = console->recupererJouerCapAllie();
             if (zone == static_cast<size_t>(-1) || joueurActif.getZoneJeu().empty()) {
                 std::cout << "Aucune carte disponible pour jouer la capacité alliée.\n";
+                continue;
             } 
             
-            std::shared_ptr <CarteJeu> carte=joueurActif.getZoneJeu()[zone];
+                std::shared_ptr <CarteJeu> carte=joueurActif.getZoneJeu()[zone];
+            
             //Si il veut jouer la capacité allié de la carte en plus
             if(joue==1 && !carte->getIsCapaciteAllieeActive())
             {
@@ -505,6 +507,8 @@ void GameManagement::phasePrincipale(Joueur& joueurActif)
                 {
                     std::cout << "Tu ne peux pas jouer la capacité alliée de " << carte->getNom() << " car tu l'as déjà joué\n";
                 }
+            
+                
             }
             else if(joue==0)
             {

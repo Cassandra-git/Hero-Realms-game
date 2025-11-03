@@ -9,8 +9,7 @@ Main.o: Main.cpp gestionCartes/CarteJeu.hpp \
  gestionCartes/Champion.hpp gestionCartes/Action.hpp \
  gestionCartes/Objet.hpp gestionCartes/Champion.hpp \
  gestionCartes/Action.hpp gestionCartes/Objet.hpp gestionJeu/Joueur.hpp \
- gestionJeu/GameManagement.hpp gestionJeu/../enumerations/PhaseTour.hpp \
- gestionJeu/ConsoleInputManager.hpp \
+ gestionJeu/GameManagement.hpp gestionJeu/ConsoleInputManager.hpp \
  gestionJeu/../gestionCartes/Champion.hpp gestionJeu/CapacityResolver.hpp
 gestionCartes/CarteJeu.hpp:
 gestionCartes/../enumerations/TypeCarte.hpp:
@@ -30,7 +29,6 @@ gestionCartes/Action.hpp:
 gestionCartes/Objet.hpp:
 gestionJeu/Joueur.hpp:
 gestionJeu/GameManagement.hpp:
-gestionJeu/../enumerations/PhaseTour.hpp:
 gestionJeu/ConsoleInputManager.hpp:
 gestionJeu/../gestionCartes/Champion.hpp:
 gestionJeu/CapacityResolver.hpp:

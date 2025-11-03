@@ -313,7 +313,7 @@ const std::shared_ptr<CarteJeu> ConsoleInputManager::recupererCarteAcheteeGodMod
         game->afficherCartesJeu(game->getCartesVisibles());
 
 
-        std::cout << "Quelle carte veux-tu acheter ? La pioche du deck marché t'est autorisée.\n" << std::endl;
+        std::cout << "🧙 Quelle carte veux-tu acheter ? La pioche du deck marché t'est autorisée.\n" << std::endl;
         std::cout << "Entrez une partie du nom de la carte : ";
         std::cin >> saisie;
 
@@ -406,16 +406,16 @@ int ConsoleInputManager::recupererCarteAchetee()
     int valeur;
 
     while (true) {
-        std::cout << "==================Cartes visibles du marché====================\n";
+        
         
         std::cout << "\n=== Choisissez la carte du Marché que vous souhaitez acheter ===\n";
-        std::cout << "➡️ 0 pour acheter un gemme de feu \n";
-        std::cout << "➡️ 1 pour la 1ère carte \n";
-        std::cout << "➡️ 2 pour la 2ème carte\n";
-        std::cout << "➡️ 3 pour la 3ème carte\n";
-        std::cout << "➡️ 4 pour la 4ème carte\n";
-        std::cout << "➡️ 5 pour la 5ème carte\n";
-        std::cout << "➡️ 6 pour ne rien acheter\n";
+        std::cout << "➡️  0 pour acheter un gemme de feu \n";
+        std::cout << "➡️  1 pour la 1ère carte \n";
+        std::cout << "➡️  2 pour la 2ème carte\n";
+        std::cout << "➡️  3 pour la 3ème carte\n";
+        std::cout << "➡️  4 pour la 4ème carte\n";
+        std::cout << "➡️  5 pour la 5ème carte\n";
+        std::cout << "➡️  6 pour ne rien acheter\n";
         std::cout << "Votre choix : ";
         
         std::cin >> valeur;
@@ -439,10 +439,10 @@ int ConsoleInputManager::recupererModeAttaque()
 
     while (true) {
         std::cout << "\n=== Choisissez votre mode d'attaque ===\n";
-        std::cout << "⚠️ Attention, si tu attaques un champion ou le joueur, s'il possède des gardes ces attaques ne seront pas effectives\n";
-        std::cout << "➡️ 0 pour attaquer le joueur en face\n";
-        std::cout << "➡️ 1 pour attaquer le champion du joueur en face\n";
-        std::cout << "➡️ 2 pour attaquer le garde en face (s'il y en a un)\n";
+        std::cout << "⚠️  Attention, si tu attaques un champion ou le joueur, s'il possède des gardes ces attaques ne seront pas effectives\n";
+        std::cout << "➡️  0 pour attaquer le joueur en face\n";
+        std::cout << "➡️  1 pour attaquer le champion du joueur en face\n";
+        std::cout << "➡️  2 pour attaquer le garde en face (s'il y en a un)\n";
         std::cout << "Votre choix : ";
         
         std::cin >> valeur;
@@ -469,8 +469,8 @@ std::tuple<int, size_t> ConsoleInputManager::recupererJouerCapAllie()
     //  demander s’il veut jouer une capacité alliée
     while (true) {
         std::cout << "\n=== Voulez-vous jouer la capacité alliée d'une carte ? ===\n";
-        std::cout << "➡️ 0 pour NON\n";
-        std::cout << "➡️ 1 pour OUI\n";
+        std::cout << "➡️  0 pour NON\n";
+        std::cout << "➡️  1 pour OUI\n";
         std::cout << "Votre choix : ";
         std::cin >> joue;
 
@@ -520,8 +520,8 @@ void ConsoleInputManager::verifierGodMode()
 {
 
 
-    std::cout << game->getJoueurActif().getNom()<< " Tu ne veux pas activer le god mode : ➡️ entrez autre chose que g ou G\n";
-    std::cout << game->getJoueurActif().getNom()<< " ➡️activez le god mode avec g OU G\n";
+    std::cout << game->getJoueurActif().getNom()<< " Tu ne veux pas activer le god mode : ➡️  entrez autre chose que g ou G\n";
+    std::cout << game->getJoueurActif().getNom()<< " ➡️  activez le god mode avec g OU G\n";
     char touche;
     std::cin >> touche;
     if(touche == 'G' || touche == 'g')

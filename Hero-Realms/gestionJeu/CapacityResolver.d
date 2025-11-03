@@ -1,6 +1,5 @@
 gestionJeu/CapacityResolver.o: gestionJeu/CapacityResolver.cpp \
  gestionJeu/CapacityResolver.hpp gestionJeu/GameManagement.hpp \
- gestionJeu/../enumerations/PhaseTour.hpp \
  gestionJeu/ConsoleInputManager.hpp \
  gestionJeu/../gestionCartes/Champion.hpp \
  gestionJeu/../gestionCartes/CarteJeu.hpp \
@@ -15,7 +14,6 @@ gestionJeu/CapacityResolver.o: gestionJeu/CapacityResolver.cpp \
  gestionJeu/Joueur.hpp
 gestionJeu/CapacityResolver.hpp:
 gestionJeu/GameManagement.hpp:
-gestionJeu/../enumerations/PhaseTour.hpp:
 gestionJeu/ConsoleInputManager.hpp:
 gestionJeu/../gestionCartes/Champion.hpp:
 gestionJeu/../gestionCartes/CarteJeu.hpp:

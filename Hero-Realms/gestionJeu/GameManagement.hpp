@@ -10,7 +10,7 @@ class CarteJeu;   // forward declaration
 class Joueur;
 class ConsoleInputManager;
 class CapacityResolver;
-#include "../enumerations/PhaseTour.hpp"
+
 
 
 #ifndef GAME_MANAGEMENT_HPP

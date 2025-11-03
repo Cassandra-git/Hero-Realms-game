@@ -56,30 +56,6 @@ int main() {
 
     // std::cout << "\n Chargement et test des effets termines.\n";
 
-
-    // std::vector<std::shared_ptr<CarteJeu>> cartesVisibles;
-    // std::vector<std::shared_ptr<CarteJeu>> zoneDeSacrifice;
-    // GameManagement game(cartes.marche, zoneDeSacrifice, cartesVisibles, cartes.fireGems  );
-
-   
-    // game.miseEnPlace(cartes.deckPersonnel);
-    // game.gererReserves(*game.getJoueurs()[0]);
-    // game.gererReserves(*game.getJoueurs()[1]);
-    //game.getJoueursAdverses();
-    //game.possedeChampion(game.getJoueurActif());
-    //game.nbGardesPossedes(game.getJoueurActif());
-    //game.recupererModeAttaque();
-    //game.recupererCarteJouee();
-    //game.recupererJoueurAttaque();
-    // game.recupererCarteAcheteeGodMode();
-    //game.traiterModeAttaque(game.getJoueurActif());
-    //game.ajouterCarteSacrifiee(game.getJoueurActif().getMain()[0]);
-    // game.acheterCarteMarche(game.getJoueurActif(), cartes.fireGems);
-    //game.jouerCapacitePrimaire(game.getJoueurActif(), 0);
-    //game.GodMode();
-    //game.phasePrincipale(game.getJoueurActif());
-
-    
         
 std::vector<std::shared_ptr<CarteJeu>> cartesVisibles;
 std::vector<std::shared_ptr<CarteJeu>> zoneDeSacrifice;

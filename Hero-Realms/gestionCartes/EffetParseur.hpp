@@ -122,7 +122,7 @@ private:
         std::smatch m;
 
         // Format : "Degats:5"
-        if (std::regex_search(txt, m, std::regex(R"(degats\s*:\s*(\d+))", std::regex_constants::icase))) {
+        if (std::regex_search(txt, m, std::regex(R"(Degats\s*:\s*(\d+))", std::regex_constants::icase))) {
             return Effet(TypeEffet::degats, std::stoi(m[1].str()), txt);
         }
 

@@ -9,8 +9,7 @@ gestionJeu/Joueur.o: gestionJeu/Joueur.cpp gestionJeu/Joueur.hpp \
  gestionJeu/../gestionCartes/Effet.hpp \
  gestionJeu/../gestionCartes/../gestionJeu/Joueur.hpp \
  gestionJeu/../exceptions/MontantInvalide.cpp \
- gestionJeu/GameManagement.hpp gestionJeu/../enumerations/PhaseTour.hpp \
- gestionJeu/ConsoleInputManager.hpp \
+ gestionJeu/GameManagement.hpp gestionJeu/ConsoleInputManager.hpp \
  gestionJeu/../gestionCartes/Champion.hpp
 gestionJeu/Joueur.hpp:
 gestionJeu/../gestionCartes/CarteJeu.hpp:
@@ -24,6 +23,5 @@ gestionJeu/../gestionCartes/Effet.hpp:
 gestionJeu/../gestionCartes/../gestionJeu/Joueur.hpp:
 gestionJeu/../exceptions/MontantInvalide.cpp:
 gestionJeu/GameManagement.hpp:
-gestionJeu/../enumerations/PhaseTour.hpp:
 gestionJeu/ConsoleInputManager.hpp:
 gestionJeu/../gestionCartes/Champion.hpp:

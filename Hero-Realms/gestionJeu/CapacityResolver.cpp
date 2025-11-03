@@ -6,7 +6,81 @@
 
 void CapacityResolver::gererReserves(Joueur& joueur)
 {
+    //Champions et gardes en zone de jeu déjà
     
+        for (auto c : joueur.getChampions())
+        {
+            const std::vector<Effet> effets=c->getEffetsPrimaire();
+            for (Effet e: effets)
+            {
+
+                switch(e.getType())
+                {
+                    
+                    case TypeEffet::degats:
+                        joueur.augmenterCombat(e.getValeur());
+
+                    break;
+                    case TypeEffet::or_:
+                        
+                        joueur.augmenterOr(e.getValeur());
+
+                    break;
+                    case TypeEffet::sante:
+                        joueur.augmenterPointsVie(e.getValeur());
+                    
+                    break;
+                    case TypeEffet::pioche:
+                        joueur.piocher(1);
+                    
+                    break;
+                    case TypeEffet::Autre:
+                        
+                    
+                    break;
+
+
+                }
+            }
+        }
+
+
+        for (auto c : joueur.getGardes())
+        {
+            const std::vector<Effet> effets=c->getEffetsPrimaire();
+            for (Effet e: effets)
+            {
+
+                switch(e.getType())
+                {
+                    
+                    case TypeEffet::degats:
+                        joueur.augmenterCombat(e.getValeur());
+
+                    break;
+                    case TypeEffet::or_:
+                        
+                        joueur.augmenterOr(e.getValeur());
+
+                    break;
+                    case TypeEffet::sante:
+                        joueur.augmenterPointsVie(e.getValeur());
+                    
+                    break;
+                    case TypeEffet::pioche:
+                        joueur.piocher(1);
+                    
+                    break;
+                    case TypeEffet::Autre:
+                        
+                    
+                    break;
+
+
+                }
+            }
+        }
+
     const std::vector<std::shared_ptr<CarteJeu>> mainJoueur=joueur.getMain();
 
     for (size_t i=0; i<mainJoueur.size(); i++)
@@ -66,6 +140,8 @@ void CapacityResolver::gererReserves(Joueur& joueur)
     }
     
     }
+
+    
     joueur.afficherEtatJoueur();
 }
 
@@ -398,17 +474,16 @@ void CapacityResolver::jouerCapacitePrimaire(Joueur& joueurActif, int indiceCart
             capacitePrimaireTextuelle(joueurActif, carteJouee);
 
 
-            int indiceCarteAchetee=console->recupererCarteAchetee();
+            //int indiceCarteAchetee=console->recupererCarteAchetee();
             //on achète et la fonction retire la carte des cartes visibles et en place une nouvelle
             //De même le défaussage est fait dans ces fonctions
             
-            if(indiceCarteAchetee>=1 && indiceCarteAchetee<=5)
-            {
+          
                 joueurActif.acheterCarteMarche(game->getGemmesDeFeu());
-                game->remplacerCarte(game->getCartesVisibles()[indiceCarteAchetee]);
-                joueurActif.getMain().erase(joueurActif.getMain().begin()+indiceCarteAchetee);
+                
+                //joueurActif.getMain().erase(joueurActif.getMain().begin()+indiceCarteAchetee);
                 capacitePrimaireTextuelle(joueurActif, carteJouee);
-            }
+            
             
                 
             

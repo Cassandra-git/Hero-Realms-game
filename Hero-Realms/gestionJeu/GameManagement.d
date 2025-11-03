@@ -1,6 +1,5 @@
 gestionJeu/GameManagement.o: gestionJeu/GameManagement.cpp \
- gestionJeu/GameManagement.hpp gestionJeu/../enumerations/PhaseTour.hpp \
- gestionJeu/ConsoleInputManager.hpp \
+ gestionJeu/GameManagement.hpp gestionJeu/ConsoleInputManager.hpp \
  gestionJeu/../gestionCartes/Champion.hpp \
  gestionJeu/../gestionCartes/CarteJeu.hpp \
  gestionJeu/../gestionCartes/../enumerations/TypeCarte.hpp \
@@ -14,7 +13,6 @@ gestionJeu/GameManagement.o: gestionJeu/GameManagement.cpp \
  gestionJeu/CapacityResolver.hpp gestionJeu/Joueur.hpp \
  gestionJeu/../exceptions/MontantInvalide.cpp
 gestionJeu/GameManagement.hpp:
-gestionJeu/../enumerations/PhaseTour.hpp:
 gestionJeu/ConsoleInputManager.hpp:
 gestionJeu/../gestionCartes/Champion.hpp:
 gestionJeu/../gestionCartes/CarteJeu.hpp:
