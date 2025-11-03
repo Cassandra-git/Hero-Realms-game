@@ -81,53 +81,72 @@ int main() {
 
     
         
-        std::vector<std::shared_ptr<CarteJeu>> cartesVisibles;
-        std::vector<std::shared_ptr<CarteJeu>> zoneDeSacrifice;
-        GameManagement game(cartes.marche, zoneDeSacrifice, cartesVisibles, cartes.fireGems  );
-        ConsoleInputManager console(&game); 
-        CapacityResolver capacityHandler(&game,&console);
-        game.initialiser(&console, &capacityHandler);
-        
-        std::cout <<"===============Mise en place==============\n";
-        game.miseEnPlace(cartes.deckPersonnel);
-        std::cout << "Saisissez 'G' pour activer le God Mode (tous les tours, à tout moment) \n ";
-        size_t indiceJoueurActif;
+std::vector<std::shared_ptr<CarteJeu>> cartesVisibles;
+std::vector<std::shared_ptr<CarteJeu>> zoneDeSacrifice;
+GameManagement game(cartes.marche, zoneDeSacrifice, cartesVisibles, cartes.fireGems);
+ConsoleInputManager console(&game);
+CapacityResolver capacityHandler(&game, &console);
 
-       
+game.initialiser(&console, &capacityHandler);
 
-        while (!game.verifierVictoire()) {
-            std::cout <<"===============Gestion des réserves==============\n";
-            for (size_t i=0; i<game.getJoueurs().size(); i++)
-            {
-                capacityHandler.gererReserves(*game.getJoueurs()[i]);
-                
-                if(game.getJoueurs()[i]->getNom()==game.getJoueurActif().getNom())
-                {
-                    indiceJoueurActif=i;
-                    break;
-                }
-            }
+std::cout << "=============== Mise en place ===============" << std::endl;
+game.miseEnPlace(cartes.deckPersonnel);
 
-            std::cout <<"===============Fin de gestion des réserves==============\n";
-            if (!game.getJoueurActif().getPremierTour())
-            {
-                game.getJoueurActif().piocher(5);
-            }    
+std::cout << "Saisissez 'G' pour activer le God Mode (tous les tours, à tout moment)\n";
+size_t indiceJoueurActif = 0;
 
-            // // Vérifie si le joueur veut activer God Mode
-            console.verifierGodMode();
+// ⚔️ Boucle principale du jeu
+while (!game.verifierVictoire()) {
 
-            std::cout <<"===============Début phase principale==============\n";
-            game.jouerTour();
-            game.getJoueurActif().setPremierTour( false);
+    std::cout << "=============== Gestion des réserves ===============" << std::endl;
 
-            // Passer au joueur suivant de façon circulaire
-            indiceJoueurActif = (indiceJoueurActif + 1) % game.getJoueurs().size();
-            game.setJoueurActif(game.getJoueurs()[indiceJoueurActif]);
-  
+    // ⚙️ On traite les réserves de tous les joueurs encore en vie
+    for (auto &joueurPtr : game.getJoueurs()) {
+        capacityHandler.gererReserves(*joueurPtr);
+    }
+
+    // Vérifie que le joueur actif existe encore après une éventuelle élimination
+    bool joueurActifExiste = false;
+    for (size_t i = 0; i < game.getJoueurs().size(); i++) {
+        if (game.getJoueurs()[i]->getNom() == game.getJoueurActif().getNom()) {
+            indiceJoueurActif = i;
+            joueurActifExiste = true;
+            break;
         }
+    }
 
-    std::cout << "La partie est terminée !\n";
+    // Si le joueur actif a été éliminé, on passe au suivant
+    if (!joueurActifExiste) {
+        indiceJoueurActif %= game.getJoueurs().size();
+        game.setJoueurActif(game.getJoueurs()[indiceJoueurActif]);
+    }
+
+    std::cout << "=============== Fin de gestion des réserves ===============" << std::endl;
+
+    if (!game.getJoueurActif().getPremierTour()) {
+        game.getJoueurActif().piocher(5);
+    }
+
+    // 🧙 Vérifie si le joueur veut activer le God Mode
+    console.verifierGodMode();
+
+    std::cout << "=============== Début phase principale ===============" << std::endl;
+
+    game.jouerTour();
+    game.getJoueurActif().setPremierTour(false);
+
+    // ⚠️ Vérifie à nouveau si la partie est finie après ce tour
+    if (game.verifierVictoire()) break;
+
+    // 🌀 Passer au joueur suivant de façon circulaire, en sécurité
+    if (!game.getJoueurs().empty()) {
+        indiceJoueurActif = (indiceJoueurActif + 1) % game.getJoueurs().size();
+        game.setJoueurActif(game.getJoueurs()[indiceJoueurActif]);
+    }
+}
+
+std::cout << "🎉 La partie est terminée !" << std::endl;
+
     return 0;
 
 }

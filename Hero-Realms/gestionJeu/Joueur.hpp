@@ -57,7 +57,7 @@ public:
     void acheterCarteGodMode(const std::shared_ptr<CarteJeu> c);
     void melanger(std::vector<std::shared_ptr<CarteJeu>>& defausse);
     bool possedeChampion() ;
-    void acheterCarteMarche(std::vector<std::shared_ptr<CarteJeu>>& fireGems);
+    virtual void acheterCarteMarche(std::vector<std::shared_ptr<CarteJeu>>& fireGems);
     void JouerCarte(const std::shared_ptr<CarteJeu> c);
     
 

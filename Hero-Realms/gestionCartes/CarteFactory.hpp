@@ -51,30 +51,43 @@ public:
         std::string roleStr = colonnes[9];            
         std::string gardeStr = colonnes[10]; 
 
+        //Parsing des capacites 
+
+        auto parsedPrimaire = EffetParser::analyserCapacitePrimaire(capacitePrimaire);
+        auto parsedAlliee  = EffetParser::analyserCapaciteAlliee(capaciteAlliee);
+
+
 
         // Conversion en enums
         DeckType role = deckTypeFromString(roleStr);
         Faction faction = FactionFromString(factionStr);
         TypeCarte type = TypeCarteFromString(typeStr);
     
+        std::shared_ptr<CarteJeu> carte;
 
         // Fabrique selon le type
         if (type == TypeCarte::Champion) {
             bool garde = (!gardeStr.empty())? true : false;
-            return std::make_shared<Champion>(id, quantite, nom, capacitePrimaire, capaciteAlliee, type, faction, cout, defense, role,garde);
+            carte = std::make_shared<Champion>(id, quantite, nom, capacitePrimaire, capaciteAlliee, type, faction, cout, defense, role,garde);
         }
         else if (type == TypeCarte::Action) {
-            return std::make_shared<Action>(id, quantite, nom, capacitePrimaire, capaciteAlliee, type, faction, cout, role);
+            carte = std::make_shared<Action>(id, quantite, nom, capacitePrimaire, capaciteAlliee, type, faction, cout, role);
         }
         else if (type == TypeCarte::Objet) {
-            return std::make_shared<Objet>(id, quantite, nom, capacitePrimaire, capaciteAlliee, type, faction, cout, role);
+            carte = std::make_shared<Objet>(id, quantite, nom, capacitePrimaire, capaciteAlliee, type, faction, cout, role);
         }
         else {
             // Type inconnu → carte générique
             throw std::invalid_argument("Type de carte inconnu");
         }
 
-        return nullptr;
+        carte->setEffetsPrimaire(parsedPrimaire.effets);
+        carte->setTextePrimaire(parsedPrimaire.texte);
+        carte->setEffetsAlliee(parsedAlliee.effets);
+        carte->setTexteAlliee(parsedAlliee.texte);
+        carte->setFactionAlliee(parsedAlliee.faction);
+
+    return carte;
     }
 }
 

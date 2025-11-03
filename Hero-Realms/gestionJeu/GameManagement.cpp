@@ -109,7 +109,7 @@ void GameManagement::miseEnPlace(std::vector<std::shared_ptr<CarteJeu>> deckPers
 
 
         Joueurs.push_back(
-            std::make_shared<Joueur>(noms[i],50, 20,20, std::vector<std::shared_ptr<CarteJeu>>{},std::vector<std::shared_ptr<CarteJeu>>{},deckPersonnel,
+            std::make_shared<Joueur>(noms[i],50, 0,0, std::vector<std::shared_ptr<CarteJeu>>{},std::vector<std::shared_ptr<CarteJeu>>{},deckPersonnel,
                 this,console)
 
         );
@@ -213,13 +213,14 @@ bool GameManagement::verifierVictoire() {
 
     // Vérifie si un seul joueur reste : victoire
     if (Joueurs.size() == 1) {
-        std::cout << "Joueur " << Joueurs[0]->getNom() << " a gagné la partie !" << std::endl;
+        std::cout << "🏆 Joueur " << Joueurs[0]->getNom() << " a gagné la partie !" << std::endl;
         return true; // partie terminée
     }
 
     // Pas encore de victoire
     return false;
 }
+
 
 
 
@@ -270,16 +271,20 @@ void GameManagement::traiterModeAttaque(Joueur& joueurActif)
         }
         case 2:
         {
-            size_t a=console->recupererGardeAttaque(joueurActif);
-            if(joueurActif.getReserveOr()>=gardes[a]->getCout() && gardes.size()>=a)
-            {
-                gardes[a]->setPosition(Position::assome);
-                std::cout << "Tu as assomé le garde adverse : " << gardes[a]->getNom()<< "\n" <<std::endl;
-                joueurActif.diminuerCombat(gardes[a]->getDefense());
+            size_t a = console->recupererGardeAttaque(*adversaire);
+
+            if (!gardes.empty() && a < gardes.size()) {
+                if (joueurActif.getReserveOr() >= gardes[a]->getCout()) {
+                    gardes[a]->setPosition(Position::assome);
+                    std::cout << "Tu as assomé le garde adverse : " << gardes[a]->getNom() << "\n" << std::endl;
+                    joueurActif.diminuerCombat(gardes[a]->getDefense());
+                } else {
+                    std::cout << "Tu n’as pas assez d’or pour attaquer ce garde.\n";
+                }
+            } else {
+                std::cout << "L’adversaire n’a aucun garde à attaquer !\n";
             }
-            else{
-                std::cout<< "L'adversaire n'a aucun garde à attaquer\n";
-            }
+
         break;
         }
         default:
@@ -301,8 +306,8 @@ void GameManagement::GodMode()
     }
 
     int saisie;
-    std::cout<< "Saisie 1 si tu veux acheter une carte de la pioche du deck marché"<<std::endl;
-    std::cout<< "Saisie 2 si tu veux acheter une carte du marché visible"<<std::endl;
+    std::cout<< "Saisie 1 pour acheter une carte de la pioche du deck marché"<<std::endl;
+    std::cout<< "Saisie 2 pour une carte du marché visible"<<std::endl;
 
     std::cin>>saisie;
 
@@ -310,7 +315,7 @@ void GameManagement::GodMode()
     {
         case 1: 
         {
-            std::cout << "Ta réserve en or est de : " << joueurActif->getReserveOr()<<'\n';
+            std::cout << "Réserve en 💰 : " << joueurActif->getReserveOr()<<'\n';
             const std::shared_ptr<CarteJeu> carteAchetee=console->recupererCarteAcheteeGodMode();
             if (carteAchetee == nullptr) 
             {

@@ -166,13 +166,13 @@ void Joueur::piocher(int nbCartes)
 void  Joueur::ajouterCarteDefausse(const std::shared_ptr<CarteJeu> c)
 {
     defausse.push_back(c);
-    std::cout<< "Vous avez ajouté une carte à la défausse : " << c->getNom()<<'\n' << std::endl;
+    std::cout<< "+ : " << c->getNom()<<" à la défausse\n" << std::endl;
 }
 
 void  Joueur::ajouterCarteMain(const std::shared_ptr<CarteJeu> c)
 {
     mainCartes.push_back(c);
-    std::cout<< "Vous avez ajouté une carte à votre main : " << c->getNom() <<'\n'<< std::endl;
+    std::cout<< "+ : " << c->getNom() <<" dans la main\n"<< std::endl;
 }
 
 void  Joueur::acheterCarte(const std::shared_ptr<CarteJeu> c)
@@ -181,7 +181,7 @@ void  Joueur::acheterCarte(const std::shared_ptr<CarteJeu> c)
     if (reserveOr>=c->getCout())
     {
         ajouterCarteDefausse(c);
-        std::cout<< "Vous avez acheté " << c->getNom() <<'\n'<< std::endl;
+        std::cout<< "Achat : " << c->getNom() <<'\n'<< std::endl;
         reserveOr-=c->getCout();
 
         
@@ -198,7 +198,7 @@ void  Joueur::acheterCarteGodMode(const std::shared_ptr<CarteJeu> c)
     if (reserveOr>=c->getCout())
     {
         ajouterCarteMain(c);
-        std::cout<< "Vous avez acheté " << c->getNom() << " et celle-ci va directement dans votre main"<<'\n'<< std::endl;
+        std::cout<< "Achat : " << c->getNom() << " et celle-ci va directement dans votre main"<<'\n'<< std::endl;
         reserveOr-=c->getCout();
     }
     else
@@ -255,7 +255,7 @@ void Joueur::acheterCarteMarche(std::vector<std::shared_ptr<CarteJeu>>& fireGems
                 std::cout << "Aucune gemme disponible.\n";
             }
         }
-        else if (choix >= 1 && choix <= (int)cartesDisponibles.size()) {
+        else if (choix >= 1 && choix <= 5) {
             int index = choix - 1;
             auto carteAchetee = cartesDisponibles[index]; // ✅ on utilise la copie locale
             acheterCarte(carteAchetee);
@@ -282,19 +282,19 @@ void  Joueur::melanger( std::vector<std::shared_ptr<CarteJeu>>& defausse)
 void Joueur::augmenterOr(int montant)
 {
     reserveOr+=montant;
-    std::cout<< "Vous avez ajouté " << montant << " or à votre réserve" <<'\n'<< std::endl;
+    std::cout<< "+ " << montant << " 💰 en or" <<'\n'<< std::endl;
 }
 
 void Joueur::augmenterPointsVie(int valeur)
 {
     pointDeVie+=valeur;
-    std::cout<< "Vous avez ajouté " << valeur << " points de vie à votre santé" <<'\n'<< std::endl;
+    std::cout<< "+ ❤️ " << valeur << " en santé" <<'\n'<< std::endl;
 }
 
 void Joueur::augmenterCombat(int valeur)
 {
     reserveCombat+=valeur;
-    std::cout<< "Vous avez ajouté " << valeur << " points de combats à votre réserve d'attaque" <<'\n'<< std::endl;
+    std::cout<< "+💥 " << valeur << " en dégâts" <<'\n'<< std::endl;
 }
 
 void Joueur::diminuerPointsVie(int valeur)

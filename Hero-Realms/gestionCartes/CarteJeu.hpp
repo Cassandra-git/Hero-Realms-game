@@ -21,17 +21,21 @@ protected:
     Faction faction;
     int cout;
     DeckType role;
-    std::vector<Effet> effets;
+    
     Position position;
-   
     bool isCapaciteAllieeActive;
+
+    std::vector<Effet> effetsPrimaire;
+    std::vector<Effet> effetsAlliee;
+    std::string textePrimaire;
+    std::string texteAlliee;
+    Faction factionAlliee;
+
 
 public:
     //Constructeur
     CarteJeu(int ID,int quantite, std::string nom, std::string capacitePrimaire, std::string capaciteAlliee, TypeCarte type, Faction faction, int cout,DeckType role): ID(ID),quantite(quantite) , nom(nom) ,capacitePrimaire(capacitePrimaire), capaciteAlliee(capaciteAlliee),
-    type(type),faction(faction),cout(cout),role(role),isCapaciteAllieeActive(false) {
-        effets = EffetParser::analyser(capacitePrimaire);
-    }
+    type(type),faction(faction),cout(cout),role(role),isCapaciteAllieeActive(false) {}
 
     //Destructeur
     virtual ~CarteJeu() = default;
@@ -56,13 +60,24 @@ public:
     void setQuantite(int q) { quantite = q; }
     void setIsCapaciteAlliee(bool capA) {isCapaciteAllieeActive = capA ;}
 
-
-
      void ajouterEffet(const Effet& e) {
-        effets.push_back(e);
+        effetsAlliee.push_back(e);
     }
 
-    const std::vector<Effet>& getEffets() const {return effets;}
+
+    // --- Getters ---
+    const std::vector<Effet>& getEffetsPrimaire() const { return effetsPrimaire; }
+    const std::vector<Effet>& getEffetsAlliee() const { return effetsAlliee; }
+    const std::string& getTextePrimaire() const { return textePrimaire; }
+    const std::string& getTexteAlliee() const { return texteAlliee; }
+    Faction getFactionAlliee() const { return factionAlliee; }
+
+    // --- Setters (appelés par CarteFactory) ---
+    void setEffetsPrimaire(const std::vector<Effet>& effets) { effetsPrimaire = effets; }
+    void setEffetsAlliee(const std::vector<Effet>& effets) { effetsAlliee = effets; }
+    void setTextePrimaire(const std::string& t) { textePrimaire = t; }
+    void setTexteAlliee(const std::string& t) { texteAlliee = t; }
+    void setFactionAlliee(Faction f) { factionAlliee = f; }
 
     void activerCapaciteAlliee(Joueur& joueur, Joueur& adversaire) const ;
 
@@ -71,4 +86,3 @@ public:
     
 
 };
-

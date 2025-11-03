@@ -32,7 +32,7 @@ void CapacityResolver::gererReserves(Joueur& joueur)
             }
         }
 
-        const std::vector<Effet> effets=mainJoueur[i]->getEffets();
+        const std::vector<Effet> effets=mainJoueur[i]->getEffetsPrimaire();
         for (Effet e: effets)
         {
 
@@ -73,47 +73,44 @@ void CapacityResolver::gererReserves(Joueur& joueur)
 
 void CapacityResolver:: capacitePrimaireTextuelle(Joueur& joueurActif, std::shared_ptr<CarteJeu>& c)
 {
-    std::vector<Effet> effets=c->getEffets();
-
-    for (size_t i=0; i<effets.size(); i++)
-    {
-        if(effets[i].getTexte()=="Draw a card.")
+   std::string text=c->getTextePrimaire();
+        if(text=="Draw a card.")
         {
             joueurActif.piocher(1);
             std::cout << "La capacité primaire de ta carte " << c->getNom()<< " a été jouéé\n";
         }
-        else if(effets[i].getTexte()=="+2 degats for each champion you have in play.")
+        else if(text=="+2 Degats for each champion you have in play.")
         {
             joueurActif.augmenterCombat(2);
             std::cout << "La capacité primaire de ta carte " << c->getNom()<< " a été jouéé\n";
         }
-        else if(effets[i].getTexte()=="+1 Degat for each other guard you have in play."
-        ||effets[i].getTexte()=="+1 Degat for each other champion you have in play.")
+        else if(text=="+1 Degat for each other guard you have in play."
+        ||text=="+1 Degat for each other champion you have in play.")
         {
             joueurActif.augmenterCombat(2);
             std::cout << "La capacité primaire de ta carte " << c->getNom()<< " a été jouéé\n";
         }
-        else if(effets[i].getTexte()=="+1 Sante for each champion you have in play.")
+        else if(text=="+1 Sante for each champion you have in play.")
         {
             joueurActif.augmenterCombat(2);
             std::cout << "La capacité primaire de ta carte " << c->getNom()<< " a été jouéé\n";
         }
-        else if(effets[i].getTexte()=="Draw two cards.")
+        else if(text=="Draw two cards.")
         {
             joueurActif.piocher(2);
             std::cout << "La capacité primaire de ta carte " << c->getNom()<< " a été jouéé\n";
         }
-        else if(effets[i].getTexte()=="Prepare a champion.")
+        else if(text=="Prepare a champion.")
         {
             c->setPosition(Position::activee);
             std::cout << "La capacité primaire de ta carte " << c->getNom()<< " a été jouéé\n";
         }
-        else if(effets[i].getTexte()=="Put the next action you acquire this turn on top of your deck.")
+        else if(text=="Put the next action you acquire this turn on top of your deck.")
         {
             joueurActif.getDeck().insert(joueurActif.getDeck().begin(), c);
             std::cout << "La capacité primaire de ta carte " << c->getNom()<< " a été jouéé\n";
         }
-        else if(effets[i].getTexte()=="Stun target champion.")
+        else if(text=="Stun target champion.")
         {
             if(c->getType()==TypeCarte::Champion)
             {
@@ -126,11 +123,11 @@ void CapacityResolver:: capacitePrimaireTextuelle(Joueur& joueurActif, std::shar
             }
             std::cout << "La capacité primaire de ta carte " << c->getNom()<< " a été jouéé\n";
         }
-        else if(effets[i].getTexte()=="Put the next card you acquire this turn into your hand.")
+        else if(text=="Put the next card you acquire this turn into your hand.")
         {
             
         }
-        else if(effets[i].getTexte()=="You may sacrifice a card in your hand or discard pile.")
+        else if(text=="You may sacrifice a card in your hand or discard pile.")
         {
 
     
@@ -157,7 +154,7 @@ void CapacityResolver:: capacitePrimaireTextuelle(Joueur& joueurActif, std::shar
             std::cout << "La capacité primaire de ta carte " << c->getNom()<< " a été jouéé\n";
 
         }
-        else if(effets[i].getTexte()=="Take a champion from your discard pile and put it on top of your deck.")
+        else if(text=="Take a champion from your discard pile and put it on top of your deck.")
         {
 
                 std::cout << "Choisis le champion de ta défausse.\n On te proposera une attaque mais ne le prends pas en compte";
@@ -172,7 +169,7 @@ void CapacityResolver:: capacitePrimaireTextuelle(Joueur& joueurActif, std::shar
                 std::cout << "La capacité primaire de ta carte " << c->getNom()<< " a été jouéé\n";
 
             }
-        else if(effets[i].getTexte()=="Target opponent discards a card.")
+        else if(text=="Target opponent discards a card.")
         {
             size_t choix=console->recupererJoueurAttaque();
             std::cout << game->getJoueursAdverses()[choix] ;
@@ -182,19 +179,19 @@ void CapacityResolver:: capacitePrimaireTextuelle(Joueur& joueurActif, std::shar
             game->getJoueursAdverses()[choix]->getMain().erase( game->getJoueursAdverses()[choix]->getMain().begin());
             std::cout << "La capacité primaire de ta carte " << c->getNom()<< " a été jouéé\n";
         }
-        else if(effets[i].getTexte()=="You may draw a new card.")
+        else if(text=="You may draw a new card.")
         {
             joueurActif.piocher(1);
             std::cout << "La capacité primaire de ta carte " << c->getNom()<< " a été jouéé\n";
         }
-        else if(effets[i].getTexte()=="Draw a new card then discard a card.")
+        else if(text=="Draw a new card then discard a card.")
         {
             joueurActif.piocher(1);
             size_t indice=console->recupererCarteJouee(game->getJoueurActif());
             joueurActif.ajouterCarteDefausse(joueurActif.getMain()[indice]);
             std::cout << "La capacité primaire de ta carte " << c->getNom()<< " a été jouéé\n";
         }
-        else if(effets[i].getTexte()=="you may draw up to two cards, then discard that many cards.")
+        else if(text=="you may draw up to two cards, then discard that many cards.")
         {
             int choix=console->choisirCartesADraw();
 
@@ -207,7 +204,7 @@ void CapacityResolver:: capacitePrimaireTextuelle(Joueur& joueurActif, std::shar
             } 
             std::cout << "La capacité primaire de ta carte " << c->getNom()<< " a été jouéé\n";
         }
-        else if(effets[i].getTexte()=="+1 Degat for each other {Wild} card you have in play.")
+        else if(text=="+1 Degat for each other {Wild} card you have in play.")
         {
             for (auto carte : joueurActif.getZoneJeu())
             {
@@ -219,7 +216,7 @@ void CapacityResolver:: capacitePrimaireTextuelle(Joueur& joueurActif, std::shar
             std::cout << "La capacité primaire de ta carte " << c->getNom()<< " a été jouéé\n";
         }
 
-    }
+    
     
     
 }
@@ -228,9 +225,10 @@ void CapacityResolver:: capacitePrimaireTextuelle(Joueur& joueurActif, std::shar
 
 void CapacityResolver:: capaciteAllieeTextuelle(Joueur& joueurActif, std::shared_ptr<CarteJeu>& c)
 {
-    std::vector<Effet> effets=c->getEffets();
-    std::string text=c->getCapacitePrimaire();
+    
 
+        std::string text=c->getTexteAlliee();
+        //auto text=e.analyserCapaciteAlliee(e.getTexte());
     if(text=="Draw a card.")
     {
         joueurActif.piocher(1);
@@ -374,6 +372,8 @@ void CapacityResolver:: capaciteAllieeTextuelle(Joueur& joueurActif, std::shared
         }
         std::cout << "La capacité alliée de ta carte " << c->getNom()<< " a été jouéé\n"; 
     }
+
+
     
     
 }
@@ -390,7 +390,7 @@ void CapacityResolver::jouerCapacitePrimaire(Joueur& joueurActif, int indiceCart
 
     //Récupérer les effets de la carte en capacités primaires
     //points de vie non traités car ajoutés à la réserve dans gérer réserve
-    std::vector<Effet> effetsCarte = carteJouee->getEffets();
+    std::vector<Effet> effetsCarte = carteJouee->getEffetsPrimaire();
 
 
             //mode d'attaque du joueur déjà récupéré dans la fonction
@@ -401,15 +401,16 @@ void CapacityResolver::jouerCapacitePrimaire(Joueur& joueurActif, int indiceCart
             int indiceCarteAchetee=console->recupererCarteAchetee();
             //on achète et la fonction retire la carte des cartes visibles et en place une nouvelle
             //De même le défaussage est fait dans ces fonctions
-            joueurActif.acheterCarteMarche(game->getGemmesDeFeu());
+            
             if(indiceCarteAchetee>=1 && indiceCarteAchetee<=5)
             {
-            game->remplacerCarte(game->getCartesVisibles()[indiceCarteAchetee]);
-            joueurActif.getMain().erase(joueurActif.getMain().begin()+indiceCarteAchetee);
-            capacitePrimaireTextuelle(joueurActif, carteJouee);
+                joueurActif.acheterCarteMarche(game->getGemmesDeFeu());
+                game->remplacerCarte(game->getCartesVisibles()[indiceCarteAchetee]);
+                joueurActif.getMain().erase(joueurActif.getMain().begin()+indiceCarteAchetee);
+                capacitePrimaireTextuelle(joueurActif, carteJouee);
             }
-            else
-                std::cout << " Pas de segfault , hourra !!!\n";
+            
+                
             
             
             
