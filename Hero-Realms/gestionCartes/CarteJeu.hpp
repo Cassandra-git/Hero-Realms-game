@@ -29,7 +29,9 @@ protected:
     std::vector<Effet> effetsAlliee;
     std::string textePrimaire;
     std::string texteAlliee;
-    Faction factionAlliee;
+    bool peutEtreSacrifiee = false; 
+
+
 
 
 public:
@@ -53,6 +55,8 @@ public:
     bool getIsCapaciteAllieeActive() const{return isCapaciteAllieeActive;}
     std::string getNom() const { return nom; }
     
+    void setPeutEtreSacrifiee(bool b) { peutEtreSacrifiee = b; }
+    bool estSacrifiable() const { return peutEtreSacrifiee; }
    
 
     //Setteurs
@@ -70,19 +74,19 @@ public:
     const std::vector<Effet>& getEffetsAlliee() const { return effetsAlliee; }
     const std::string& getTextePrimaire() const { return textePrimaire; }
     const std::string& getTexteAlliee() const { return texteAlliee; }
-    Faction getFactionAlliee() const { return factionAlliee; }
+
 
     // --- Setters (appelés par CarteFactory) ---
     void setEffetsPrimaire(const std::vector<Effet>& effets) { effetsPrimaire = effets; }
     void setEffetsAlliee(const std::vector<Effet>& effets) { effetsAlliee = effets; }
     void setTextePrimaire(const std::string& t) { textePrimaire = t; }
     void setTexteAlliee(const std::string& t) { texteAlliee = t; }
-    void setFactionAlliee(Faction f) { factionAlliee = f; }
 
     void activerCapaciteAlliee(Joueur& joueur, Joueur& adversaire) const ;
 
     // --- Méthodes virtuelles ---
     virtual void afficherCarte();
-    
+    void afficherCartesEnGrilleEncadree(const std::vector<std::shared_ptr<CarteJeu>>& cartes, int cartesParLigne);
+    std::vector<std::string> construireBlocCarte(const std::shared_ptr<CarteJeu>& c, int largeur, int numero);
 
 };

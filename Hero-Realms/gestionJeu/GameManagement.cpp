@@ -109,7 +109,7 @@ void GameManagement::miseEnPlace(std::vector<std::shared_ptr<CarteJeu>> deckPers
 
 
         Joueurs.push_back(
-            std::make_shared<Joueur>(noms[i],50,30 ,40, std::vector<std::shared_ptr<CarteJeu>>{},std::vector<std::shared_ptr<CarteJeu>>{},deckPersonnel,
+            std::make_shared<Joueur>(noms[i],50,0 ,0, std::vector<std::shared_ptr<CarteJeu>>{},std::vector<std::shared_ptr<CarteJeu>>{},deckPersonnel,
                 this,console)
 
         );
@@ -287,6 +287,12 @@ void GameManagement::traiterModeAttaque(Joueur& joueurActif)
 
         break;
         }
+
+        case 3:
+        {
+            std::cout << "Aucune attaque réalisée\n";
+            break;
+        }
         default:
             //throw MontantInvalide("Valeur saisie impossible. Elle doit valoir 0 ou 1");
             std::cout << "Valeur saisie impossible. Elle doit valoir 0 et 1\n";
@@ -322,7 +328,7 @@ void GameManagement::GodMode()
             
             const std::shared_ptr<CarteJeu> carteAchetee=console->recupererCarteAcheteeGodMode();
             std::cout << "Réserve en 💰 : " << joueurActif->getReserveOr()<<'\n';
-            
+
             if (carteAchetee == nullptr) 
             {
                 std::cout << "Achat annulé, aucune carte trouvée.\n";
@@ -424,7 +430,7 @@ void GameManagement::phasePrincipale(Joueur& joueurActif)
         {
             //affichage cartes main 
             afficherCartesJeu(joueurActif.getMain());
-
+            std::cout<< "taille main : " << joueurActif.getMain().size();
             //recuperer carte jouee
             int indiceCarteJouee=console->recupererCarteJouee(joueurActif);
             std::shared_ptr<CarteJeu> carte=joueurActif.getMain()[indiceCarteJouee];
@@ -463,7 +469,7 @@ void GameManagement::phasePrincipale(Joueur& joueurActif)
                     carte->activerCapaciteAlliee(joueurActif, *getJoueursAdverses()[indice]);
                     capacityResolver-> capaciteAllieeTextuelle(joueurActif, carte);
 
-                    if(carte->getPosition()== Position :: sacrifiee )
+                    if(carte->estSacrifiable())
                     {
                         ajouterCarteSacrifiee(carte);
                     
@@ -515,7 +521,7 @@ void GameManagement::phasePrincipale(Joueur& joueurActif)
                     carte->activerCapaciteAlliee(joueurActif, *getJoueursAdverses()[indice]);
                     capacityResolver-> capaciteAllieeTextuelle(joueurActif, carte);
 
-                    if(carte->getPosition()== Position :: sacrifiee )
+                    if(carte->estSacrifiable() )
                     {
                         ajouterCarteSacrifiee(carte);
                     
@@ -550,7 +556,7 @@ void GameManagement::phasePrincipale(Joueur& joueurActif)
                         c->activerCapaciteAlliee(joueurActif, *getJoueursAdverses()[indice]);
                         capacityResolver->capaciteAllieeTextuelle(joueurActif, c);
 
-                        if(carte->getPosition()== Position :: sacrifiee )
+                        if(carte->estSacrifiable() )
                         {
                             ajouterCarteSacrifiee(carte);
                     

@@ -221,6 +221,7 @@ void  Joueur::acheterCarteGodMode(const std::shared_ptr<CarteJeu> c)
 
 void Joueur::JouerCarte(const std::shared_ptr<CarteJeu> c)
 {
+
     zoneJeu.push_back(c);
     for(size_t i=0; i< mainCartes.size(); i++)
     {
@@ -252,7 +253,9 @@ void Joueur::acheterCarteMarche(std::vector<std::shared_ptr<CarteJeu>>& fireGems
 
     std::cout << "==================Cartes visibles du marché====================\n";
     game->afficherCartesJeu(game->getCartesVisibles());
+    std::cout << "======================================\n";
 
+    std::cout << "Réserve en or : " << reserveOr << "\n";
 
     auto cartesDisponibles = game->getCartesVisibles();
 

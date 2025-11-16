@@ -444,12 +444,13 @@ int ConsoleInputManager::recupererModeAttaque()
         std::cout << "➡️  0 pour attaquer le joueur en face\n";
         std::cout << "➡️  1 pour attaquer le champion du joueur en face\n";
         std::cout << "➡️  2 pour attaquer le garde en face (s'il y en a un)\n";
+        std::cout << "➡️  3 pour ne pas attaquer\n";
         std::cout << "Votre choix : ";
         
         std::cin >> valeur;
 
         // Vérifie que l'entrée est correcte
-        if (std::cin.fail() || (valeur != 0 && valeur != 1 && valeur !=2)) {
+        if (std::cin.fail() || (valeur != 0 && valeur != 1 && valeur !=2 && valeur !=3)) {
             std::cin.clear(); 
             std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n'); 
             std::cout << "\n Entrée invalide. Veuillez saisir 0 ou 1.\n";

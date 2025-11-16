@@ -69,4 +69,7 @@ void CarteJeu::activerCapaciteAlliee(Joueur& joueur, Joueur& adversaire) const {
                 break;
     }
 }
+
 }
+
+

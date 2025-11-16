@@ -74,12 +74,7 @@ size_t indiceJoueurActif = 0;
 // ⚔️ Boucle principale du jeu
 while (!game.verifierVictoire()) {
 
-    std::cout << "=============== Gestion des réserves ===============" << std::endl;
 
-    // ⚙️ On traite les réserves de tous les joueurs encore en vie
-    for (auto &joueurPtr : game.getJoueurs()) {
-        capacityHandler.gererReserves(*joueurPtr);
-    }
 
     // Vérifie que le joueur actif existe encore après une éventuelle élimination
     bool joueurActifExiste = false;
@@ -97,7 +92,7 @@ while (!game.verifierVictoire()) {
         game.setJoueurActif(game.getJoueurs()[indiceJoueurActif]);
     }
 
-    std::cout << "=============== Fin de gestion des réserves ===============" << std::endl;
+
 
     if (!game.getJoueurActif().getPremierTour()) {
         game.getJoueurActif().piocher(5);
@@ -108,8 +103,17 @@ while (!game.verifierVictoire()) {
 
     std::cout << "=============== Début phase principale ===============" << std::endl;
 
+    std::cout << "=============================Appel de gérer les réserves================\n";
+    capacityHandler.gererReserves(game.getJoueurActif());
+
+
+    // 🧙 Vérifie si le joueur actif veut activer le God Mode
+    console.verifierGodMode();
+
+    // 🔹 Jouer le tour du joueur actif
     game.jouerTour();
     game.getJoueurActif().setPremierTour(false);
+
 
     // ⚠️ Vérifie à nouveau si la partie est finie après ce tour
     if (game.verifierVictoire()) break;

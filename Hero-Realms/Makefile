@@ -28,8 +28,9 @@ Hero-Realms: $(OBJ_MAIN) $(OBJ_HC) $(OBJ_EX) $(OBJ_GJ)
 
 # Commandes utiles
 .PHONY: run clean
-run: Hero-Realms
-	./$<
 
 clean:
 	rm -f *.o */*.o *.d */*.d *~ *.core Hero-Realms
+run: Hero-Realms
+	./Hero-Realms
+

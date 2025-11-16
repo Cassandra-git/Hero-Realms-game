@@ -6,6 +6,7 @@
 
 void CapacityResolver::gererReserves(Joueur& joueur)
 {
+    
     //Champions et gardes en zone de jeu déjà
     
         for (auto c : joueur.getChampions())

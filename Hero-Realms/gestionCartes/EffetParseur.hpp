@@ -12,52 +12,39 @@ public:
 
     // CAPACITE ALLIEE
     struct CapaciteAllieeParsee {
-        Faction faction;
         std::vector<Effet> effets;
         std::string texte;
+        bool contientSacrifice = false;
 
     };
 
     // methode capcite alliee
-    static CapaciteAllieeParsee analyserCapaciteAlliee(const std::string& texte) {
-        CapaciteAllieeParsee result;
+    static CapaciteAllieeParsee analyserCapaciteAlliee(std::string texte) {
+    CapaciteAllieeParsee result;
 
-        if (texte.empty()) {
-            std::cerr << "[EffetParser] Capacité alliée vide." << std::endl;
-            return result;
-        }
+    // Détecter la présence du mot "Sacrifice"
+    std::regex regexSacrifice(R"(\bSacrifice\b)", std::regex_constants::icase);
+    if (std::regex_search(texte, regexSacrifice)) {
+        result.contientSacrifice = true;
+        // Supprimer le mot "Sacrifice" du texte
+        texte = std::regex_replace(texte, regexSacrifice, "");
+        // Nettoyer les espaces en trop
+        texte = std::regex_replace(texte, std::regex(R"(\s{2,})"), " ");
+    }
 
-        // Trouver la première étoile uniquement
-        size_t firstStar = texte.find('*');
-        if (firstStar == std::string::npos) {
-            std::cerr << "[EffetParser] Capacité alliée mal formée : " << texte << std::endl;
-            return result;
-        }
+    // Analyser le texte nettoyé
+    result.effets = EffetParser::analyser(texte);
 
-        // Extraire la faction et le reste du texte
-        std::string factionStr = texte.substr(0, firstStar);
-        std::string effetsStr  = texte.substr(firstStar + 1);
-
-        // Convertir la faction
-        try {
-            result.faction = FactionFromString(factionStr);
-        } catch (...) {
-            std::cerr << "[EffetParser] Faction inconnue : " << factionStr << std::endl;
-            return result;
-        }
-
-        // Réutiliser du parseur standard pour les effets 
-        result.effets = EffetParser::analyser(effetsStr);
-
-        for (auto& e : result.effets) {
+    for (auto& e : result.effets) {
         if (e.getType() == TypeEffet::Autre) {
             if (!result.texte.empty()) result.texte += " ";
             result.texte += e.getTexte();
         }
     }
 
-        return result;
-    }
+    return result;
+}
+
 
 
 
@@ -67,7 +54,7 @@ public:
     struct CapacitePrimaireParsee {
     std::vector<Effet> effets;
     std::string texte;
-};
+    };
 
     //Methode capacite primaire
     static CapacitePrimaireParsee analyserCapacitePrimaire(const std::string& texte) {
@@ -131,6 +118,7 @@ private:
             return Effet(TypeEffet::or_, std::stoi(m[1].str()), txt);
         }
 
+
         // Format : "Gain:6 Sante"
         if (std::regex_search(txt, m, std::regex(R"(gain\s*:\s*(\d+)\s*sante?)", std::regex_constants::icase))) {
             return Effet(TypeEffet::sante, std::stoi(m[1].str()), txt);
@@ -139,6 +127,10 @@ private:
         // Si on ne trouve rien de connu
         return Effet(TypeEffet::Autre, 0, txt);
     }
+
+
+    
+
 };
 
 

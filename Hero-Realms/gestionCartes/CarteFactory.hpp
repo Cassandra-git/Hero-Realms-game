@@ -85,7 +85,8 @@ public:
         carte->setTextePrimaire(parsedPrimaire.texte);
         carte->setEffetsAlliee(parsedAlliee.effets);
         carte->setTexteAlliee(parsedAlliee.texte);
-        carte->setFactionAlliee(parsedAlliee.faction);
+        if (parsedAlliee.contientSacrifice)
+            carte->setPeutEtreSacrifiee(true);
 
     return carte;
     }

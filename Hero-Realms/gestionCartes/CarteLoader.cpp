@@ -83,36 +83,43 @@ Decks chargerCartesDepuisCSV(const std::string& chemin)
         }
 
 
-        try {
-            auto carte = CarteFactory::creerCarteDepuisCSV(colonnes);
-        for (int i = 0; i < std::stoi(colonnes[1]); ++i) {    
-            switch (deckTypeFromString(colonnes[9])) {
-                case DeckType::PersonalDeck: 
-                    if (colonnes[2] == "Gold") {
-                        static int goldCount = 0;
-                        if (goldCount < 7) {
-                            cartes.deckPersonnel.push_back(carte);
-                            goldCount++;
-                        }
+    try {
+        for (int i = 0; i < std::stoi(colonnes[1]); ++i) {
+        auto carte = CarteFactory::creerCarteDepuisCSV(colonnes);  
+        switch (deckTypeFromString(colonnes[9])) {
+            case DeckType::PersonalDeck: 
+                if (colonnes[2] == "Gold") {
+                    static int goldCount = 0;
+                    if (goldCount < 7) {
+                        cartes.deckPersonnel.push_back(carte);
+                        goldCount++;
                     }
-                    else if (colonnes[2] == "Shortsword" || colonnes[2] == "Dagger" || colonnes[2] == "Ruby") {
-                    // Pour les autres cartes, on n'ajoute qu'un exemplaire de chaque
+                }
+                else if (colonnes[2] == "Shortsword" || colonnes[2] == "Dagger" || colonnes[2] == "Ruby") {
                     static std::unordered_set<std::string> addedCards;
                     if (addedCards.find(colonnes[2]) == addedCards.end()) {
                         cartes.deckPersonnel.push_back(carte);
                         addedCards.insert(colonnes[2]);
                     }
-                }break;
-                case DeckType::MarketDeck: cartes.marche.push_back(carte); break;
-                case DeckType::FireGems: cartes.fireGems.push_back(carte); break;
-                default: 
-                    std::cerr << "Deck inconnu pour la carte : " << colonnes[2] << std::endl;
-                    break;
-            }
+                }
+                break;
+
+            case DeckType::MarketDeck:
+                cartes.marche.push_back(carte);
+                break;
+
+            case DeckType::FireGems:
+                cartes.fireGems.push_back(carte);
+                break;
+
+            default:
+                std::cerr << "Deck inconnu pour la carte : " << colonnes[2] << std::endl;
+                break;
         }
-        } catch (const std::exception& e) {
-            std::cerr << "Erreur de creation de carte : " << e.what() << std::endl;
-        }
+    }
+} catch (const std::exception& e) {
+    std::cerr << "Erreur de creation de carte : " << e.what() << std::endl;
+}
 
         buffer.clear(); // Réinitialiser pour la prochaine
     }
